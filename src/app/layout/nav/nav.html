@@ -1,0 +1,9 @@
+<nav aria-label="Primary">
+  <a class="logo" href="#top">JD<span class="accent">/</span>2050</a>
+  <ul>
+    @for (l of links; track l.href) {
+      <li><a [href]="l.href"><span class="n">{{ l.n }}</span> {{ l.label }}</a></li>
+    }
+  </ul>
+  <div class="clock"><span class="dot"></span><span>SYL</span><time>{{ time() }}</time></div>
+</nav>

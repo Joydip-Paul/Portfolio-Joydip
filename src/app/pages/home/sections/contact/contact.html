@@ -1,0 +1,57 @@
+<section id="contact" class="contact">
+  <div class="container inner">
+    <div class="eyebrow live" appReveal><span class="dot"></span> 05 — Open for new projects</div>
+    <h2 class="big" appReveal>Let's build<br />the <span class="accent">future</span>.</h2>
+
+    <div class="cols">
+      <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal>
+        <div class="two">
+          <label class="field" [class.bad]="invalid('name')">
+            <span class="meta">Your name</span>
+            <input formControlName="name" type="text" autocomplete="name" placeholder="Jane Doe" />
+            @if (invalid('name')) { <small>Tell me your name</small> }
+          </label>
+          <label class="field" [class.bad]="invalid('email')">
+            <span class="meta">Email</span>
+            <input formControlName="email" type="email" autocomplete="email" placeholder="jane@company.com" />
+            @if (invalid('email')) { <small>A valid email, so I can reply</small> }
+          </label>
+        </div>
+        <label class="field" [class.bad]="invalid('message')">
+          <span class="meta">Message</span>
+          <textarea formControlName="message" rows="5" placeholder="Tell me about your project, timeline and budget…"></textarea>
+          @if (invalid('message')) { <small>At least 10 characters</small> }
+        </label>
+        <input class="hp" formControlName="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="actions">
+          <button class="btn btn--solid" type="submit" [disabled]="status() === 'sending'">
+            {{ buttonLabel() }} <span aria-hidden="true">→</span>
+          </button>
+          <p class="status meta" aria-live="polite">
+            @switch (status()) {
+              @case ('sent') { <span class="accent">Thanks {{ sentTo() }} — message received. I'll reply within 24h.</span> }
+              @case ('error') { Couldn't send. Email me directly at <a [href]="'mailto:' + site.email">{{ site.email }}</a> }
+              @case ('sending') { Encrypting &amp; transmitting… }
+              @default { Lands straight in my inbox. }
+            }
+          </p>
+        </div>
+      </form>
+
+      <aside class="side" appReveal>
+        <a class="mail" [href]="'mailto:' + site.email">{{ site.email }} <span aria-hidden="true">→</span></a>
+        <ul class="socials">
+          @for (s of site.socials; track s.url) {
+            <li><a [href]="s.url" target="_blank" rel="noopener">{{ s.label }} ↗</a></li>
+          }
+        </ul>
+      </aside>
+    </div>
+
+    <footer class="foot meta">
+      <span>© {{ year }} Joydip Paul — built in Sylhet</span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</section>
