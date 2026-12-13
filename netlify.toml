@@ -1,9 +1,10 @@
 [build]
-  command = "npm run build"
-  publish = "dist/joydip-portfolio-2050/browser"
+  command = "npm ci || npm install && npm run build"
+  publish = "dist/portfolio/browser"
 
 [build.environment]
-  NODE_VERSION = "22.22.3"
+  NODE_VERSION = "24"
+  NPM_FLAGS = "--legacy-peer-deps"
 
 [[redirects]]
   from = "/*"
