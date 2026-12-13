@@ -2,6 +2,17 @@
 
 Angular 22 · standalone components · signals · zoneless · three.js (WebGL) · Lenis smooth scroll.
 
+## ⚠ Replacing the old v13 project
+This is a fresh project, not an in-place upgrade. In your repo:
+1. Delete the old `src/`, `angular.json`, `karma.conf.js`, `tsconfig*.json`, `package.json`, `package-lock.json` and `node_modules/`.
+2. Copy in everything from this folder.
+3. `npm install` → `npm start`.
+
+Don't open `dist/.../index.html` by double-clicking it — it won't work over `file://`. Preview a build with:
+```bash
+npm run build && npx serve dist/portfolio/browser -s
+```
+
 ## Requirements
 - Node **22.22.3+** (or 24.15+)
 - npm 10+
@@ -10,7 +21,7 @@ Angular 22 · standalone components · signals · zoneless · three.js (WebGL) �
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # output → dist/joydip-portfolio-2050/browser
+npm run build      # output → dist/portfolio/browser
 ```
 
 ## Contact form → your Gmail
@@ -37,7 +48,7 @@ src/app
 ```
 
 ## Deploy (Netlify)
-`netlify.toml` is included — connect the repo and deploy. SPA redirect is configured.
+`netlify.toml` is included (publish dir `dist/portfolio/browser`, Node 24, SPA redirect). In Netlify → Site settings → Build, clear any old *Publish directory* / *Build command* overrides so the toml is used.
 
 ## Migrated from v13
 Removed: Bootstrap, jQuery, Owl Carousel, Swiper, Firebase/AngularFire, zone.js, Karma.

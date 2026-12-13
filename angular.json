@@ -28,7 +28,8 @@
             ],
             "styles": [
               "src/styles.scss"
-            ]
+            ],
+            "outputPath": "dist/portfolio"
           },
           "configurations": {
             "production": {
@@ -70,6 +71,6 @@
     }
   },
   "cli": {
-    "analytics": "8c3ca765-6acf-4ead-aaa6-07bcda502093"
+    "analytics": "e5affd54-ae3c-4158-bf98-1c2c4726c0d0"
   }
 }
