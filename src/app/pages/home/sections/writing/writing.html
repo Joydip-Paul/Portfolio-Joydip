@@ -1,0 +1,19 @@
+<section id="writing" class="section container writing">
+  <header class="head">
+    <h2 class="h-display" appReveal>Ideas worth<br /><span class="outline">sharing</span><span class="accent">.</span></h2>
+    <div class="meta right" appReveal>
+      <span class="accent">04 — Writing</span>
+      <span>Frontend craft, Angular &amp; the web</span>
+    </div>
+  </header>
+  <div class="grid">
+    @for (a of articles; track a.url; let i = $index) {
+      <a class="card" [href]="a.url" target="_blank" rel="noopener noreferrer" [appReveal]="(i % 2) * 0.08">
+        <div class="top meta"><span class="accent">{{ a.tag }}</span><span>{{ a.read }} read</span></div>
+        <h3>{{ a.title }}</h3>
+        <p>{{ a.subtitle }}</p>
+        <span class="go" aria-hidden="true">↗</span>
+      </a>
+    }
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section id="work" class="section container">
+  <header class="head">
+    <h2 class="h-display" appReveal>Selected<br /><span class="outline">work</span><span class="accent">.</span></h2>
+    <div class="meta right" appReveal>
+      <span class="accent">02 — Work</span>
+      <span>{{ projects.length }} projects / hover to preview</span>
+    </div>
+  </header>
+
+  <ol class="list" (mouseleave)="active.set(null)">
+    @for (p of projects; track p.title; let i = $index) {
+      <li appReveal (mouseenter)="active.set(i)">
+        <a class="row" [href]="p.live" target="_blank" rel="noopener">
+          <span class="idx">{{ pad(i) }}</span>
+          <span class="name">{{ p.title }}</span>
+          <span class="info">
+            <span>{{ p.summary }}</span>
+            <span class="stack">{{ p.stack.join(' · ') }}</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
+          <img class="thumb-inline" [src]="p.thumb" [alt]="p.title + ' screenshot'" loading="lazy" />
+        </a>
+        <a class="code" [href]="p.code" target="_blank" rel="noopener">Source ↗</a>
+      </li>
+    }
+  </ol>
+</section>
+
+<div #preview class="preview" [class.on]="current()" aria-hidden="true">
+  @if (current(); as p) {
+    <img [src]="p.thumb" alt="" />
+  }
+  <span class="scanline"></span>
+  <span class="tag meta"><span class="dot"></span> Live preview</span>
+  <span class="label meta">{{ current()?.title }}</span>
+</div>

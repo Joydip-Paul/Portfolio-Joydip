@@ -1,0 +1,25 @@
+<section id="about" class="section container about">
+  <div class="left">
+    <div class="eyebrow" appReveal>01 — About</div>
+    <figure class="portrait" appReveal>
+      <img src="images/me.png" alt="Joydip Paul" width="675" height="679" loading="lazy" />
+      <span class="scan" aria-hidden="true"></span>
+      <figcaption class="meta">ID // JD-0001 · Sylhet, BD</figcaption>
+    </figure>
+  </div>
+  <div class="right">
+    <p class="statement" appReveal>
+      Hello — I'm Joydip, a frontend developer from Bangladesh who lives where
+      <span class="accent">design meets engineering</span>. I lead a web team, ship Angular apps end-to-end, and
+      <span class="muted">never give up until something feels exactly right.</span>
+    </p>
+    <div class="facts">
+      @for (f of facts; track f.k; let i = $index) {
+        <div class="fact" [appReveal]="i * 0.08">
+          <span class="meta">{{ f.k }}</span>
+          <span class="v">{{ f.v }}<br /><span class="muted">{{ f.s }}</span></span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
